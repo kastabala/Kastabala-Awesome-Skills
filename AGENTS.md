@@ -9,8 +9,6 @@ This repository is for developing Codex/agent skills.
 - `.agents/skills/<skill-name>/references/` stores optional docs that should be loaded only when needed.
 - `.agents/skills/<skill-name>/scripts/` stores deterministic helper scripts.
 - `.agents/skills/<skill-name>/assets/` stores templates or binary resources used by a skill.
-- `.compound-engineering/config.local.example.yaml` documents available CE local settings.
-- `.compound-engineering/config.local.yaml` is machine-local and must stay ignored.
 
 ## Skill Authoring Rules
 
@@ -24,5 +22,5 @@ This repository is for developing Codex/agent skills.
 
 ## Compound Engineering
 
-Use `compound-engineering:ce-setup` to re-check environment health and repo-local config.
+Use `compound-engineering:ce-setup` to re-check local environment health when needed.
 Use CE review skills for plan/code review when a skill change needs an independent pass.

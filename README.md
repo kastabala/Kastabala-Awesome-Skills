@@ -9,8 +9,6 @@ Kastabala Skills is a workspace for developing Codex skills that can be used eit
 - `.agents/skills/<skill-name>/references/` stores optional docs that should be loaded only when needed.
 - `.agents/skills/<skill-name>/scripts/` stores deterministic helper scripts.
 - `.agents/skills/<skill-name>/assets/` stores templates or binary resources used by a skill.
-- `.compound-engineering/config.local.example.yaml` documents available Compound Engineering local settings.
-- `.compound-engineering/config.local.yaml` is machine-local and ignored by git.
 
 ## Current Skills
 
@@ -120,7 +118,6 @@ $compound-engineering:ce-setup
 Commit these files:
 
 - `.agents/skills/**`
-- `.compound-engineering/config.local.example.yaml`
 - `.gitignore`
 - `AGENTS.md`
 - `README.md`
@@ -128,5 +125,5 @@ Commit these files:
 
 Do not commit:
 
-- `.compound-engineering/config.local.yaml`
+- `.compound-engineering/**`
 - `docs/**`

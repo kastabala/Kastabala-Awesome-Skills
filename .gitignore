@@ -1,7 +1,7 @@
 .DS_Store
 
-# Compound Engineering machine-local preferences
-.compound-engineering/*.local.yaml
+# Compound Engineering local state and preferences
+.compound-engineering/
 
 # Local scratch output from skill development
 .tmp/
