@@ -1,0 +1,11 @@
+.DS_Store
+
+# Compound Engineering machine-local preferences
+.compound-engineering/*.local.yaml
+
+# Local scratch output from skill development
+.tmp/
+tmp/
+
+# Planning and internal docs stay local; do not publish to GitHub
+docs/

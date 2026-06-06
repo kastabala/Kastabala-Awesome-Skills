@@ -1,0 +1,4 @@
+interface:
+  display_name: "Example Skill"
+  short_description: "Template metadata for a new skill."
+  default_prompt: "Use $example-skill to create a concise, testable Codex skill."

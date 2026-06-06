@@ -1,0 +1,4 @@
+interface:
+  display_name: "PixelYourSite WordPress Ads"
+  short_description: "Configure and debug PixelYourSite Pro measurement for WordPress, WooCommerce, GA4, Google Ads, Meta, and GTM."
+  default_prompt: "Use $pixelyoursite-wordpress-ads to configure or debug PixelYourSite Professional measurement safely."
