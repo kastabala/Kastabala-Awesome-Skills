@@ -43,6 +43,15 @@ copy_skill() {
   [[ -f "${source_dir}/SKILL.md" ]] || fail "source skill is missing SKILL.md: ${source_dir}"
 
   if [[ -e "${destination_dir}" ]]; then
+    local source_real
+    local destination_real
+    source_real="$(cd "${source_dir}" && pwd -P)"
+    destination_real="$(cd "${destination_dir}" && pwd -P)"
+
+    if [[ "${source_real}" == "${destination_real}" ]]; then
+      fail "source and destination are the same skill: ${destination_dir}"
+    fi
+
     if [[ "${replace}" != "1" ]]; then
       fail "destination already exists: ${destination_dir} (use --replace to back up and replace it)"
     fi
