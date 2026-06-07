@@ -106,24 +106,3 @@ Validate the PixelYourSite skill:
 ```bash
 .agents/skills/pixelyoursite-wordpress-ads/scripts/check.sh
 ```
-
-Re-check Compound Engineering setup with the CE setup skill:
-
-```text
-$compound-engineering:ce-setup
-```
-
-## Git Notes
-
-Commit these files:
-
-- `.agents/skills/**`
-- `.gitignore`
-- `AGENTS.md`
-- `README.md`
-- `scripts/check-skills.sh`
-
-Do not commit:
-
-- `.compound-engineering/**`
-- `docs/**`

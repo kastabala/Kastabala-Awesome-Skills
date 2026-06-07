@@ -19,8 +19,3 @@ This repository is for developing Codex/agent skills.
 - Keep examples small and task-focused.
 - Validate metadata after editing: the frontmatter `name` and `description` must be non-empty.
 - Front-load the `description` with the exact task or user request that should activate the skill. Avoid placeholder text such as "Replace with".
-
-## Compound Engineering
-
-Use `compound-engineering:ce-setup` to re-check local environment health when needed.
-Use CE review skills for plan/code review when a skill change needs an independent pass.
