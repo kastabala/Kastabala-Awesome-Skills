@@ -2,6 +2,8 @@
 
 This guide explains how to install skills from this repository either for one project or globally across agent sessions.
 
+Codex skill discovery follows the official Agent Skills behavior: repository skills live under `.agents/skills`, and user-level skills live under `~/.agents/skills`. See https://developers.openai.com/codex/skills.
+
 The maintained inventory of repo skills is below. Add one row here for each new skill.
 
 ## Inventory
@@ -40,27 +42,22 @@ The repo-level validator checks generic skill metadata and runs each skill's own
 
 Install a skill into a single repository when it should be available only for that project.
 
-From the target repository:
+From this repository:
 
 ```bash
-mkdir -p .agents/skills
-cp -R /path/to/kastabala-skill .agents/skills/<skill-name>
+scripts/install-skill.sh <skill-name> --local /path/to/target-repo
 ```
 
 Expected result:
 
 ```text
-target-repo/
-└── .agents/
-    └── skills/
-        └── <skill-name>/
-            └── SKILL.md
+/path/to/target-repo/.agents/skills/<skill-name>/SKILL.md
 ```
 
 Validate:
 
 ```bash
-test -f .agents/skills/<skill-name>/SKILL.md
+test -f /path/to/target-repo/.agents/skills/<skill-name>/SKILL.md
 ```
 
 Then start Codex from inside the target repository. Repo-local skills are discovered from `.agents/skills`.
@@ -69,18 +66,10 @@ Then start Codex from inside the target repository. Repo-local skills are discov
 
 Install a skill globally when it should be available across projects.
 
-Codex global skill root:
+Codex reads user-level skills from `~/.agents/skills`. Install globally with:
 
 ```bash
-mkdir -p ~/.codex/skills
-cp -R /path/to/kastabala-skill ~/.codex/skills/<skill-name>
-```
-
-Alternate local agent skill root, when your environment uses it:
-
-```bash
-mkdir -p ~/.agents/skills
-cp -R /path/to/kastabala-skill ~/.agents/skills/<skill-name>
+scripts/install-skill.sh <skill-name> --global
 ```
 
 Restart the agent session after a global install so the skill registry reloads.
@@ -90,31 +79,31 @@ Restart the agent session after a global install so the skill registry reloads.
 Project-local install into another repository:
 
 ```bash
-mkdir -p /path/to/target-repo/.agents/skills
-cp -R .agents/skills/example-skill /path/to/target-repo/.agents/skills/example-skill
+scripts/install-skill.sh example-skill --local /path/to/target-repo
 ```
 
-Global install for Codex:
+Global install:
 
 ```bash
-mkdir -p ~/.codex/skills
-cp -R .agents/skills/example-skill ~/.codex/skills/example-skill
+scripts/install-skill.sh example-skill --global
 ```
 
 ## Updating An Installed Skill
 
-Back up the installed skill directory, then copy the latest version:
+The installer refuses to overwrite an existing skill by default. Use `--replace` to move the existing installation to a timestamped backup and copy the latest version.
 
 ```bash
-mv /path/to/target/.agents/skills/<skill-name> /path/to/target/.agents/skills/<skill-name>.bak
-cp -R .agents/skills/<skill-name> /path/to/target/.agents/skills/<skill-name>
+scripts/install-skill.sh <skill-name> --local /path/to/target-repo --replace
 ```
 
-For global Codex installs:
+For global installs:
 
 ```bash
-mv ~/.codex/skills/<skill-name> ~/.codex/skills/<skill-name>.bak
-cp -R .agents/skills/<skill-name> ~/.codex/skills/<skill-name>
+scripts/install-skill.sh <skill-name> --global --replace
 ```
 
 Restart the agent session after updating a global install.
+
+## Optional Remote Install
+
+`npx skills add` can install skills from a remote repository, but this guide keeps the repo-local installer as the default because it validates and copies the checked-out files you can inspect first.

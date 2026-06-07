@@ -20,45 +20,42 @@ For the dedicated skill installation guide, see `.agents/skills/README.md`.
 
 Use project-based installation when a skill should apply only to this repository or to another specific repository.
 
-1. Copy or create the skill under the target repository:
+Install a skill into another repository:
 
-   ```bash
-   mkdir -p .agents/skills
-   cp -R /path/to/skill .agents/skills/<skill-name>
-   ```
+```bash
+scripts/install-skill.sh <skill-name> --local /path/to/target-repo
+```
 
-2. Verify the required entrypoint exists:
+Expected result:
 
-   ```bash
-   test -f .agents/skills/<skill-name>/SKILL.md
-   ```
+```text
+/path/to/target-repo/.agents/skills/<skill-name>/SKILL.md
+```
 
-3. Start Codex from inside the target repository. Codex discovers repo skills from `.agents/skills`.
+Start Codex from inside the target repository. Codex discovers repo skills from `.agents/skills`.
 
-4. Invoke explicitly when needed:
+Invoke explicitly when needed:
 
-   ```text
-   $<skill-name>
-   ```
+```text
+$<skill-name>
+```
 
 ## Global Installation
 
 Use global installation when a skill should be available across projects.
 
-Codex installations commonly load global skills from `~/.codex/skills`. Some local agent setups also use `~/.agents/skills`; check your active skill roots if both exist.
+Codex loads user-level skills from `~/.agents/skills`.
 
-Install to Codex global skills:
+Install a skill globally:
 
 ```bash
-mkdir -p ~/.codex/skills
-cp -R .agents/skills/<skill-name> ~/.codex/skills/<skill-name>
+scripts/install-skill.sh <skill-name> --global
 ```
 
-Install to the alternate agent skill root when your environment uses it:
+The installer refuses to overwrite an existing skill unless you ask it to back up and replace it:
 
 ```bash
-mkdir -p ~/.agents/skills
-cp -R .agents/skills/<skill-name> ~/.agents/skills/<skill-name>
+scripts/install-skill.sh <skill-name> --global --replace
 ```
 
 After installing, restart the agent session so the skill registry refreshes.
@@ -93,6 +90,12 @@ Validate every repo skill:
 
 ```bash
 scripts/check-skills.sh
+```
+
+List installable skills:
+
+```bash
+scripts/install-skill.sh --list
 ```
 
 Validate the example skill:
